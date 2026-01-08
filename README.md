@@ -43,3 +43,6 @@ yourself via standard means.
 When running in Docker, be sure to bind the ABCI app to an interface allowing
 it to be reached from outside the container. This is most easily done by
 binding it to `0.0.0.0`.
+
+By default, the ABCI app in Docker will bind to `tcp://0.0.0.0:26658`. You can
+overwrite this by passing CLI flags to `tendercounter` as the Docker command.

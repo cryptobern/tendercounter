@@ -35,11 +35,14 @@ func (app *CounterApplication) Query(_ context.Context, req *abcitypes.RequestQu
 }
 
 func (app *CounterApplication) CheckTx(_ context.Context, check *abcitypes.RequestCheckTx) (*abcitypes.ResponseCheckTx, error) {
+	// log.Printf("CheckTx: Got new transaction with payload %s", hex.EncodeToString(check.Tx))
 	if len(check.Tx) < 9 {
+		// log.Println("CheckTx: Transaction too short")
 		return &abcitypes.ResponseCheckTx{Code: 1}, nil
 	}
 
 	if !bytes.Equal(check.Tx[0:9], []byte("increment")) {
+		// log.Printf("CheckTx: First 9 bytes are != 'increment', got %s instead\n", hex.EncodeToString(check.Tx[0:9]))
 		return &abcitypes.ResponseCheckTx{Code: 1}, nil
 	}
 
@@ -69,7 +72,7 @@ func (app *CounterApplication) FinalizeBlock(_ context.Context, req *abcitypes.R
 		// syntactic, with no dependance on state.
 		app.newCounter++
 
-		log.Printf("Finalize: Incrementing counter. Has value: %d\n", app.newCounter)
+		// log.Printf("Finalize: Incrementing counter. Has value: %d\n", app.newCounter)
 
 		txs[i] = &abcitypes.ExecTxResult{}
 	}

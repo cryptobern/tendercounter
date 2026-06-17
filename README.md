@@ -46,3 +46,15 @@ binding it to `0.0.0.0`.
 
 By default, the ABCI app in Docker will bind to `tcp://0.0.0.0:26658`. You can
 overwrite this by passing CLI flags to `tendercounter` as the Docker command.
+
+## Artifact evalution
+
+For artifact evaluation of CCS 2026, we recommend to build the application as a
+Docker container, and publish to a repository of your choice:
+```
+docker build -t CHANGEME/tendercounter:ccs26 .
+docker push CHANGEME/tendercounter:ccs26
+```
+
+For convenience, we provide a built container in a [public Dockerhub repository](https://hub.docker.com/r/cryptobern/tendercounter):
+- `cryptobern/tendercounter:ccs26`
